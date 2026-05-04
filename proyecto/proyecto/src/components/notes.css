@@ -1,0 +1,202 @@
+
+/* FONDO DE IMAGEN DIFUMINADO  */
+
+body {
+    background-image: url('/src/Fondo/escritorio.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh !important;
+}
+
+/* Capa de difuminado */
+body::before {
+    content: "" !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    backdrop-filter: blur(1px) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
+
+
+/* CONTENEDOR PRINCIPAL                         */
+
+
+.notes-container {
+    padding: 30px 20px !important;
+    min-height: 100vh !important;
+    background: transparent !important;
+}
+
+/* Título */
+.app-title {
+    color: white !important;
+    font-size: 2.5rem !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3) !important;
+}
+
+/* Formulario */
+.note-form-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    margin-bottom: 40px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+}
+
+/* NOTA ADHESIVA - ESTILOS                      */
+
+/* Tarjeta de nota - Fondo AMARILLO */
+.note-card {
+    background: #fff9c6 !important;
+    background-color: #fff9c6 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
+    position: relative !important;
+    margin-bottom: 30px !important;
+    border: 1px solid #e6e6a8 !important;
+}
+
+/* Nota IMPORTANTE - fondo ROJO */
+.note-card-important {
+    background: #ffe0e0 !important;
+    background-color: #ffe0e0 !important;
+    border-left: 5px solid #dc3545 !important;
+}
+
+/* CHINCHE (tachuela) */
+.note-card::before {
+    content: "📌" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-size: 30px !important;
+    z-index: 999 !important;
+}
+
+/* Chinche roja para notas importantes */
+.note-card-important::before {
+    content: "🔴" !important;
+}
+
+/* Header de la nota */
+.note-header {
+    padding: 18px 15px 8px 15px !important;
+    border-bottom: 1px dashed rgba(0,0,0,0.15) !important;
+    background: transparent !important;
+}
+
+/* Título de la nota */
+.note-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #2c3e50 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+/* Botón eliminar */
+.note-delete-btn {
+    background: rgba(0,0,0,0.1) !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.note-delete-btn:hover {
+    background: #dc3545 !important;
+    color: white !important;
+}
+
+/* Cuerpo de la nota */
+.note-body {
+    padding: 12px 15px !important;
+    min-height: 80px !important;
+    background: transparent !important;
+}
+
+/* Descripción */
+.note-description {
+    color: #444 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+/* Footer de nota importante */
+.note-footer {
+    padding: 8px 15px !important;
+    font-size: 0.7rem !important;
+    font-weight: bold !important;
+    color: #dc3545 !important;
+    border-top: 1px solid rgba(220,53,69,0.3) !important;
+    background: transparent !important;
+}
+
+/* Animación al eliminar */
+@keyframes fadeOutNote {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+.note-removing {
+    animation: fadeOutNote 0.3s ease forwards !important;
+}
+
+/* Mensaje cuando no hay notas */
+.empty-notes {
+    background: rgba(255,255,255,0.9) !important;
+    border-radius: 20px !important;
+    padding: 50px !important;
+    text-align: center !important;
+    font-size: 1.1rem !important;
+    color: #555 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 1.8rem !important;
+    }
+    .note-card::before {
+        font-size: 24px !important;
+        top: -11px !important;
+    }
+}
+
+/* Botón del formulario */
+.btn-primary {
+    background: #2c3e50 !important;
+    border: none !important;
+    padding: 10px !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+    background: #3498db !important;
+}
